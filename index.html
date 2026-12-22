@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#211a16"><title>PnH Decor</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>html{color-scheme:dark}body{margin:0;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:28px 22px;background:#211a16;color:#f7efe6;font:17px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}img{width:96px;margin-left:-20px}h1{font-size:27px;line-height:1.25;margin:0}p{margin:0;max-width:34em}button{font:inherit;font-weight:700;min-height:52px;padding:10px 24px;border:0;border-radius:3px;background:#f7efe6;color:#211a16}small{color:#c9bcae}[hidden]{display:none}</style></head><body>
+<img src="icon-192.png" alt=""><h1 id="t">Trang thử cài app</h1><p id="m">Đang kiểm tra trình duyệt.</p><button id="c" hidden>Cài PnH Decor</button><small id="k"></small>
+<script>
+const $=i=>document.getElementById(i),app=matchMedia('(display-mode: standalone)').matches;let moi;
+const noi=(t,m)=>{$('t').textContent=t;$('m').textContent=m};
+if(app)noi('Được rồi, đây là app','Không còn thanh trình duyệt. Chụp màn hình này gửi tao.');
+else{noi('Trang thử cài app','Đợi vài giây xem nút cài có hiện không.');
+setTimeout(()=>{if(!moi)noi('Chưa thấy nút cài','Mở menu của trình duyệt, tìm dòng Cài đặt ứng dụng hoặc Thêm vào màn hình chính. Chụp màn hình gửi tao.')},8000)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();moi=e;$('c').hidden=false;noi('Cài được','Bấm nút dưới, rồi mở PnH Decor từ màn hình chính.')});
+addEventListener('appinstalled',()=>{$('c').hidden=true;noi('Đã cài xong','Ra màn hình chính, mở biểu tượng PnH Decor.')});
+$('c').onclick=async()=>{const x=moi;if(!x)return;x.prompt();const r=await x.userChoice;if(r.outcome!=='accepted')noi('Chưa cài','Tải lại trang rồi bấm cài lần nữa.')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>$('k').textContent='Lỗi: '+e.message);
+const b=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(x=>x.brand+' '+x.version).join(', ');$('k').textContent=(app?'Mở kiểu app. ':'Mở trong trình duyệt. ')+(b||navigator.userAgent);
+</script></body></html>
