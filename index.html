@@ -512,6 +512,8 @@ button.in .no{color:var(--mu);font-weight:500}
 #kt{list-style:none;margin:6px 0 0;padding:0}#kt li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:10px;border-bottom:1px solid var(--ln);min-height:56px;padding:6px 0}#kt li.xt{display:block}#kt b{display:block;font-weight:600;font-size:14px;overflow-wrap:anywhere}#kt small{display:block;color:var(--mu);font-size:12.5px;overflow-wrap:anywhere}#kt strong{font:700 17px var(--hd);white-space:nowrap}#kt .vao strong{color:var(--ac)}.xo{border:0;background:none;width:44px;height:44px;font-size:22px;color:var(--mu)!important;cursor:pointer}
 #rg{margin:0 0 10px;font-size:13px;color:var(--mu)}
 .due li{display:block;padding:0}.dn{border:0;background:none;width:100%;text-align:left;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px 2px;min-height:60px;cursor:pointer}.due b{font-size:26px}
+
+#kt .kh{border:0;background:none;text-align:left;padding:6px 0;min-height:44px;min-width:0;cursor:pointer;font:inherit;color:inherit}#kt .thieu{color:var(--bad);font-weight:600}#gt div.nhn .ch{margin-top:6px}#gt .ch span{min-height:44px}#gt select:disabled{opacity:.75}#xlu p{margin:4px 0 0;font-size:13px;color:var(--mu)}#xlu .loi p{color:var(--tx)}
 .app[data-room="3"]{
   color-scheme:dark;
   --bg:#11161e; --bg2:#0a0d13;
@@ -578,7 +580,7 @@ fieldset:disabled{opacity:1}fieldset:disabled .ch label,fieldset:disabled .in{po
 .hd2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:36px 0 10px}.hd2 button{border:1px solid var(--ln2);background:var(--sf);min-height:40px;padding:8px 14px;border-radius:2px;font-weight:600;cursor:pointer}.hd2 button:disabled{opacity:.5}
 .ds{list-style:none;margin:0;padding:0}.ds li{border-top:1px solid var(--ln);padding:12px 0 12px 14px;border-left:3px solid var(--ln2);overflow-wrap:anywhere}.ds b{display:block;font-size:13.5px}.ds span{font-size:13px;color:var(--mu)}.ds .xong{border-left-color:var(--ac)}.ds .loi{border-left-color:var(--bad)}.ds .loi span{color:var(--bad);font-weight:600}
 @media(max-width:600px){.fs{padding:16px 14px 18px}.two{grid-template-columns:1fr}.in{font-size:16px}.big2 span{font-size:15.5px;padding:14px 10px;min-height:50px}.tem{padding:18px 16px}.t1{grid-template-columns:60px minmax(0,1fr);gap:12px}.tl{padding:10px 6px}.tl svg{height:84px}.tem .ct{font-size:21px}.tg{grid-template-columns:1fr}.cut{margin:14px -16px}.t2{gap:12px}.t2 .dy b{font-size:28px}.mk{font-size:20px;top:-18px;padding:6px 12px}}
-#ghep{margin:40px 14px}#ghep h2{margin:0 0 10px}#ghm{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}#ghb{min-height:1.5em;font-weight:600}
+.mob-top .m-logo{gap:12px}.mob-top .m-name{font-size:40px;line-height:28px;height:28px;letter-spacing:0;white-space:nowrap}#ghep{margin:40px 14px}#ghep h2{margin:0 0 10px}#ghm{font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}#ghb{min-height:1.5em;font-weight:600}
 @media(prefers-reduced-motion:reduce){.app *{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -594,14 +596,18 @@ fieldset:disabled{opacity:1}fieldset:disabled .ch label,fieldset:disabled .in{po
 <section><div class="hd2"><h3>Dòng tiền đang chạy</h3><button type="button" class="mgt">Ghi tiền</button></div>
 <form id="gt" class="fs" hidden><div class="ch big2"><label><input type="radio" name="gtl" value="vao" checked><span>Tiền vào</span></label><label><input type="radio" name="gtl" value="ra"><span>Tiền ra</span></label></div>
 <label class="nhn"><span>Công trình</span><select class="in" id="gtc"></select></label>
+<div class="nhn" id="gtvo" role="group" aria-label="Khách đưa đợt nào"><span>Khách đưa đợt nào</span><div class="ch"><label><input type="radio" name="gtv" value="d1"><span>Đợt 1</span></label><label><input type="radio" name="gtv" value="d2"><span>Đợt 2</span></label><label><input type="radio" name="gtv" value="tt"><span>Tất toán</span></label></div></div>
+<div class="nhn" id="gtro" role="group" aria-label="Tiền ra kiểu nào" hidden><span>Tiền ra kiểu nào</span><div class="ch"><label><input type="radio" name="gtr" value="ung"><span id="gtcs">Đưa cộng sự ứng</span></label><label><input type="radio" name="gtr" value="tu"><span>Mày tự trả</span></label></div></div>
+<div class="nhn" id="gtko" role="group" aria-label="Trả cho nhóm nào" hidden><span>Trả cho nhóm nào</span><div class="ch"><label><input type="radio" name="gtk" value="V"><span>Ván, chỉ</span></label><label><input type="radio" name="gtk" value="TB"><span>Thiết bị</span></label><label><input type="radio" name="gtk" value="NM"><span>Đá, kính</span></label><label><input type="radio" name="gtk" value="VT"><span>Vật tư phụ</span></label><label><input type="radio" name="gtk" value="CN"><span>Gia công CNC</span></label><label><input type="radio" name="gtk" value="VC"><span>Vận chuyển</span></label><label><input type="radio" name="gtk" value="CL"><span>Công lắp</span></label></div></div>
 <label class="nhn"><span>Số tiền, triệu đồng</span><input class="in" id="gts" inputmode="decimal" autocomplete="off"><small id="gtx"></small></label>
 <label class="nhn"><span>Ghi chú</span><input class="in" id="gtg" maxlength="100" autocomplete="off"></label>
 <label class="nhn"><span>Ngày</span><input class="in" id="gtn" type="date"></label>
 <label class="nhn" id="gthl"><span>Giá trị hợp đồng, triệu đồng (chưa ký thì bỏ trống)</span><input class="in" id="gth" inputmode="decimal" autocomplete="off"></label>
-<p class="gm" id="gtm" hidden>Đưa cộng sự ứng thì ghi lúc đưa. Bill cộng sự trả bằng tiền đó đừng ghi lại, kẻo tính hai lần.</p>
+<p class="gm" id="gtm" hidden>Bill cộng sự trả bằng tiền này đừng ghi lại, kẻo tính hai lần. Tiền chia lời cho cộng sự cũng đừng ghi ở đây.</p>
 <p class="gb" id="gtb" role="alert"></p><button type="button" class="go" id="gto">Lưu khoản này</button><button type="button" class="bo" id="gtd">Đóng</button></form>
 <p class="info" id="tr">Chưa ghi khoản nào. Khách đưa cọc hay mày chi tiền thì bấm Ghi tiền.</p>
 <div id="tc" hidden><div class="plinth"><div id="cash"></div></div><ul id="kt"></ul></div></section>
+<section id="xl" hidden><div class="hd2"><h3>Điền vào Excel</h3></div><p class="info" id="xlx"></p><ul class="ds" id="xlu"></ul></section>
 <section id="t12" hidden><div class="hd2"><h3>Vào và ra 12 tháng</h3><div class="ar"><button type="button" id="pv" aria-label="Xem tháng trước"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="nx" aria-label="Xem tháng sau"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div><p id="rg" aria-live="polite"></p>
 <div class="lg"><span><svg viewBox="0 0 26 8"><path d="M1 4h24" stroke="var(--chart-in)" stroke-width="3.5"/></svg>Vào</span><span><svg viewBox="0 0 26 8"><path d="M1 4h24" stroke="var(--chart-ou)" stroke-width="2.5" stroke-dasharray="5 4"/></svg>Ra</span><span>Số dưới cùng là phần dư, triệu đồng</span></div>
 <div class="scr" id="scr"><div class="trk" id="trk"><svg id="cv" aria-hidden="true" style="z-index:1"></svg><div class="cols" id="cols"></div><div class="tip" id="tip" style="z-index:2"></div></div></div><div class="mini" id="mini" aria-hidden="true"></div></section>
@@ -725,4 +731,4 @@ fieldset:disabled{opacity:1}fieldset:disabled .ch label,fieldset:disabled .in{po
 <section id="lnl" hidden><div class="hd2"><h3>Đang làm</h3></div><p class="chu">Chưa chi hết nên chưa tính lãi, chỉ xem đã chi bao nhiêu.</p><ul class="lnl"></ul></section></div></main>
 <div id="tl" role="status" hidden><span></span><button type="button">Hoàn tác</button></div>
 <nav class="nav" aria-label="Mục chính"><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg><span class="lb-nav">Tổng quan</span></button><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lb-nav">Tạo mới</span></button><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v16M4 12h8M12 9h8M12 14h8"/></svg><span class="lb-nav">Tiến độ</span></button><button type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9h5v10M9 19V5h6v14M15 19v-7h5v7M3 19h18"/></svg><span class="lb-nav">Lợi nhuận</span></button></nav></div>
-<script src="app.js?v=cf277b4ab3"></script></body></html>
+<script src="app.js?v=33282390bd"></script></body></html>
