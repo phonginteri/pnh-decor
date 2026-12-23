@@ -1,5 +1,5 @@
 /* khung app để mở được khi mạng yếu; không bao giờ giữ dữ liệu công trình */
-const KHO='pnh-566470462e',FILE=['./','app.js?v=566470462e','three.module.min.js','manifest.webmanifest','icon-192.png','icon-512.png'];
+const KHO='pnh-e3a7372d53',FILE=['./','app.js?v=e3a7372d53','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(KHO).then(c=>c.addAll(FILE.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==KHO).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
