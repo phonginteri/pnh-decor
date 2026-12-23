@@ -111,24 +111,24 @@ button{touch-action:manipulation}
 .amb-arc.a1{width:470px;height:470px;top:-155px;right:-145px;background:radial-gradient(circle,rgba(255,196,76,.11),transparent 66%)}
 .amb-arc.a2{width:410px;height:410px;bottom:6%;left:-165px;background:radial-gradient(circle,rgba(88,166,255,.11),transparent 68%)}
 
-/* ==================== MÀN MỞ APP (1 giây, chỉ chạy opacity/transform cho mượt) ==================== */
-#chao{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#040C1C;pointer-events:none;animation:chTan 1s linear forwards}
+/* ==================== MÀN MỞ APP (2 giây, chỉ chạy opacity/transform cho mượt) ==================== */
+#chao{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#040C1C;pointer-events:none;animation:chTan 2s linear forwards}
 .ch-nen{
-  position:absolute;inset:0;animation:chNen 1s ease-out both;
+  position:absolute;inset:0;animation:chNen 2s ease-out both;
   background:
     radial-gradient(ellipse 92% 54% at 100% 0%,rgba(245,164,44,.42) 0%,rgba(214,122,22,.14) 46%,transparent 74%),
     radial-gradient(ellipse 92% 54% at 0% 100%,rgba(58,136,232,.42) 0%,rgba(34,86,168,.14) 48%,transparent 76%),
     linear-gradient(215deg,#1A1E27 0%,#0E1118 50%,#12161F 100%);
 }
-.ch-lg{position:relative;width:69px;height:104px;animation:chLg 1s var(--ease-out) both}
+.ch-lg{position:relative;width:69px;height:104px;animation:chLg 2s var(--ease-out) both}
 .ch-lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#FFFFFF}
-.ch-lg .cam{fill:#FF7A1A;filter:drop-shadow(0 0 5px rgba(255,150,60,.95)) drop-shadow(0 0 20px rgba(255,106,10,.8));animation:chCam 1s ease-in-out both}
-.ch-lg .tr{animation:chTr 1s ease-in-out both}
-@keyframes chTan{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.ch-lg .cam{fill:#FF7A1A;filter:drop-shadow(0 0 5px rgba(255,150,60,.95)) drop-shadow(0 0 20px rgba(255,106,10,.8));animation:chCam 2s ease-in-out both}
+.ch-lg .tr{animation:chTr 2s ease-in-out both}
+@keyframes chTan{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes chNen{0%{opacity:0}18%,100%{opacity:1}}
-@keyframes chTr{0%,22%{opacity:1}56%,100%{opacity:0}}
-@keyframes chCam{0%,22%{opacity:0}52%,100%{opacity:1}}
-@keyframes chLg{0%,66%{transform:none}100%{transform:scale(1.08)}}
+@keyframes chTr{0%,20%{opacity:1}50%,100%{opacity:0}}
+@keyframes chCam{0%,20%{opacity:0}48%,100%{opacity:1}}
+@keyframes chLg{0%,76%{transform:none}100%{transform:scale(1.08)}}
 
 .app{min-height:100vh;min-height:100dvh;position:relative;z-index:1}
 
@@ -1452,7 +1452,7 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
   <symbol id="lg" viewBox="0 0 1491 2420"><use href="#mk" width="1491" height="2235"/><path fill-rule="evenodd" d="M10 2301H112C150 2301 165 2320 165 2343S150 2386 112 2386H39V2414H10ZM39 2330V2357H112C128 2357 136 2350 136 2343S128 2330 112 2330ZM183 2301H204L308 2371V2301H338V2415H319L212 2343V2414H183ZM356 2301H385V2357H482V2301H511V2414H482V2386H385V2414H356ZM633 2301H732A56 56.500 0 0 1 732 2414H633ZM662 2330V2385H732A27 27.500 0 0 0 732 2330ZM952 2301V2330H855C842 2330 834 2335 829 2343H925V2372H829C834 2380 842 2385 855 2385H952V2414H855A56 56.500 0 0 1 855 2301ZM1114 2301V2330H1022A27 27.500 0 0 0 1022 2385H1114V2414H1022A56 56.500 0 0 1 1022 2301ZM1188 2301H1256A56 56.500 0 0 1 1256 2414H1188A56 56.500 0 0 1 1188 2301ZM1188 2330A27 27.500 0 0 0 1188 2385H1256A27 27.500 0 0 0 1256 2330ZM1329 2301H1431C1468 2301 1484 2322 1484 2343C1484 2360 1475 2373 1460 2379L1477 2414H1444L1430 2386H1358V2414H1329ZM1358 2331V2357H1431C1446 2357 1455 2350 1455 2344S1446 2331 1431 2331Z"/></symbol>
 </svg>
 
-<!-- Màn mở app 1 giây: logo trắng, hoá cam dạ quang, tan vào màn hình chính. Khung đầu trùng màu icon và background_color trong manifest (#040C1C) để màn chờ của Android nối liền, không lộ hình tròn icon -->
+<!-- Màn mở app 2 giây: logo trắng, hoá cam dạ quang, tan vào màn hình chính. Khung đầu trùng màu icon và background_color trong manifest (#040C1C) để màn chờ của Android nối liền, không lộ hình tròn icon -->
 <div id="chao" aria-hidden="true"><div class="ch-nen"></div><div class="ch-lg"><svg class="tr" viewBox="0 0 1491 2235"><use href="#mk"/></svg><svg class="cam" viewBox="0 0 1491 2235"><use href="#mk"/></svg></div></div>
 
 <div class="app" id="appRoot">
@@ -1985,4 +1985,4 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
     </button>
   </nav>
 </div>
-<script src="app.js?v=d181c5d0b1"></script></body></html>
+<script src="app.js?v=fae8ce2572"></script></body></html>

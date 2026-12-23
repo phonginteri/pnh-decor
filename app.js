@@ -9,7 +9,7 @@ const CHEV_R='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="
 const THU='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 19 17H9l-4.5 3.5V5.5A1.5 1.5 0 0 1 5 4Z"/><path d="M9 9.5h6M9 13h4"/></svg>';
 const RMO=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let act='kc';
-$('#chuPnH').media='all';setTimeout(()=>$('#chao').remove(),1500);
+$('#chuPnH').media='all';setTimeout(()=>$('#chao').remove(),2600);
 
 /* ==================== GỌI MÁY CHỦ ==================== */
 const MAY='https://script.google.com/macros/s/AKfycbzbx70WauHIAoROY0h1RehSmZVyEQwQbs9z8YPnbK3T2cSsHS-tEA2kMSEWdA0Dml2eyQ/exec',KK='pnh-khoa',layKhoa=()=>{try{return localStorage.getItem(KK)||''}catch{return ''}};
