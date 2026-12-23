@@ -234,9 +234,9 @@ const GD = ['Tư vấn, mặt bằng', 'Thiết kế, báo giá', 'Sản xuất'
 const VIEC = [
   [0, 'Gặp khách', 'PnH', 1, []], [0, 'Vẽ 2D mặt bằng', 'PnH', 5], [0, 'Chốt mặt bằng', 'Khách', 6],
   [1, 'Dựng 3D, xuất Scene', 'PnH', 1], [1, 'Render', 'PnH', 1], [1, 'Chỉnh sửa, báo giá', 'PnH', 6], [1, 'Ký hợp đồng, cọc đợt 1', 'PnH', 0],
-  [2, 'Đặt ván', 'Cộng sự', 4, [6]], [2, 'Xuất file NC', 'PnH', 1, [6]], [2, 'Đặt phụ kiện', 'Cộng sự', 5, [6]], [2, 'Xưởng gia công, chở lên', 'Xưởng', 2, [7, 8, 9]],
+  [2, 'Đặt ván', 'Cộng sự', 4, [6]], [2, 'Xuất file NC', 'PnH', 1, [6]], [2, 'Đặt phụ kiện', 'Cộng sự', 5, [6]], [2, 'Xưởng gia công, chở lên', 'Xưởng', 2, [7, 8]],
   [3, 'Lắp thùng tủ', 'Cộng sự', 5], [3, 'Cố định thùng, thu đợt 2', 'PnH', 0], [3, 'Đo, gia công đá và kính', 'Thầu phụ', 3], [3, 'Lắp đá, kính', 'Thầu phụ', 2],
-  [4, 'Vệ sinh, dặm vá', 'Cộng sự', 2], [4, 'Nghiệm thu, tất toán', 'PnH', 0],
+  [4, 'Vệ sinh, dặm vá', 'Cộng sự', 2], [4, 'Nghiệm thu, tất toán', 'PnH', 0, [15, 9]], // phụ kiện giao thẳng công trình: xưởng không chờ, nghiệm thu mới chờ
 ].map(([g, n, w, d, p], i) => ({ i, g, n, w, d, p: p || [i - 1] }));
 const D = 864e5, lam = t => new Date(t).getUTCDay() !== 0;
 const so = s => s ? Date.parse(s + 'T00:00:00Z') : null;
