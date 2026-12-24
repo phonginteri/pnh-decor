@@ -1437,6 +1437,42 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
   }
   .sheet-backdrop.entering .gt-dialog,.sheet-backdrop.closing .gt-dialog{transform:none!important}
 }
+
+/* ==================== VAI, HOA HỒNG, CHI THEO NHÓM ==================== */
+.top-nut{display:flex;gap:8px}
+/* cộng sự không tạo phiếu: giữ chỗ để nút $ vẫn ở giữa thanh dưới */
+body[data-vai=phu] .nav-tab[data-muc="1"]{visibility:hidden}
+@media (min-width:900px){body[data-vai=phu] .nav-tab[data-muc="1"]{display:none}}
+.vl>li.co-hh{position:relative}
+.vl>li.co-hh .ro>span{padding-right:48px}
+.vl>li.co-hh .ro>i{min-width:64px;text-align:right}
+.hh-plus{position:absolute;top:8px;right:82px;width:44px;height:44px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.07);color:var(--acc-hi);font:600 22px/1 var(--font);cursor:pointer}
+.proj-tile small.co-hh{display:inline-grid;justify-items:end}
+.proj-tile small.co-hh>span{font-size:12px;opacity:.85}
+.mh-pct small.hh{margin-left:14px;letter-spacing:0;white-space:nowrap}
+#lnd em{font-style:normal;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cn{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(11,14,20,.5)}
+.cn h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink)}
+.cn ul{list-style:none;margin:0;padding:0}
+.cn li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13.5px;color:var(--ink-2);border-top:1px solid rgba(255,255,255,.07)}
+.cn li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.cn li.t{color:var(--ink);font-weight:600}
+.cn p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+.cu-head{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;color:inherit;font:inherit;min-height:44px;cursor:pointer}
+.cu-head>b,.cu-head>span{display:block}
+#cu li>.nhn,#cu li>.cnw{margin:8px 0}
+.tx-list li.phu .tx-amt{color:var(--muted)}
+.tx-btn:disabled{cursor:default}
+@media (max-width:599px){#thoat{width:44px;padding:0;justify-content:center}#thoat span{display:none}}
+.cnw{display:grid;gap:12px}
+/* hẹp: tên + số tiền, dưới là ngày + người chi; đủ rộng thì thành 4 cột */
+.cn.ct{container-type:inline-size}
+.cn.ct li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ten ten so" "ngay ai ai";gap:2px 8px;align-items:baseline}
+.cn.ct time{grid-area:ngay;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cn.ct .ten{grid-area:ten;overflow-wrap:anywhere}
+.cn.ct .ai{grid-area:ai;font-size:12px;color:var(--muted)}
+.cn.ct b{grid-area:so;text-align:right}
+@container (min-width:360px){.cn.ct li{grid-template-columns:40px minmax(0,1fr) 44px 92px;grid-template-areas:"ngay ten ai so"}}
 </style></head><body>
 <a class="skip-link" href="#main-content">Bỏ qua tới nội dung</a>
 
@@ -1461,16 +1497,16 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
     <div class="pair-box">
       <div class="pair-head">
         <div class="pair-logo"><svg viewBox="0 0 1491 2235" role="img" aria-label="PnH Decor"><use href="#mk"/></svg></div>
-        <h2>Nối điện thoại này</h2>
-        <p>Gõ mã 8 ký tự hiện trên máy tính. Chỉ làm một lần.</p>
+        <h2>Đăng nhập</h2>
+        <p>Gõ mã số được cấp cho mày.</p>
       </div>
       <form id="ghep" class="pair-card">
         <label class="nhn">
-          <span>Mã nối</span>
-          <input class="in" id="ghm" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345">
+          <span>Mã đăng nhập</span>
+          <input class="in" id="ghm" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="••••••">
         </label>
         <p id="ghb" role="status"></p>
-        <button type="submit" class="btn-primary accent full" id="ghn">Nối máy này</button>
+        <button type="submit" class="btn-primary accent full" id="ghn">Vào</button>
       </form>
     </div>
   </div>
@@ -1488,10 +1524,16 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
             <span class="brand-sub">Quản lý công trình</span>
           </div>
         </div>
+        <div class="top-nut">
+        <button type="button" class="btn-glass" id="thoat" aria-label="Đăng xuất">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>
+          <span>Thoát</span>
+        </button>
         <button type="button" class="btn-glass lt" aria-label="Làm mới dữ liệu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"/></svg>
           <span>Làm mới</span>
         </button>
+        </div>
       </div>
 
       <h1 class="page-title">Tổng quan</h1>
@@ -1846,7 +1888,7 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
         <div id="ln" hidden>
           <section class="sec">
             <div class="sec-hd"><h3>Tổng hợp công trình trong năm</h3></div>
-            <p class="sec-note">Biên độ từng công trình đã xong, nét đứt là mức chung. Bấm điểm trên đường hoặc tên bên dưới để xem chi tiết.</p>
+            <p class="sec-note">Biên độ từng công trình đã xong, nét đứt là mức chung. Bấm điểm trên đường hoặc tên bên dưới để xem chi tiết.<span id="lnTrang" hidden> Đường trắng là tính cả hoa hồng.</span></p>
             <div class="glass-card prism-card">
               <div class="cuon"><svg id="amp"></svg></div>
             </div>
@@ -1985,4 +2027,4 @@ button.in.act{border-color:var(--acc-hi);background:rgba(245,172,48,.13)}
     </button>
   </nav>
 </div>
-<script src="app.js?v=fae8ce2572"></script></body></html>
+<script src="app.js?v=939b9deeb5"></script></body></html>
