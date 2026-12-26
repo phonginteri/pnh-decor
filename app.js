@@ -376,7 +376,8 @@ function GlassTower(host,opts={}){
     const d=me.data;if(!d)return;
     const tk=d.don=='thietke',nG=tk?2:5,limit=tk?5:16;
     const pct=Math.round(d.k/d.tong*100);
-    const activeQ=d.co.find(x=>x.s==3)||d.co.find(x=>x.s==2);
+    /* nhiều việc chạy song song thì chỉ một đốt nháy: việc trễ trước, rồi tới việc hạn gần nhất */
+    const gap=s=>d.co.filter(x=>x.s==s).sort((a,b)=>a.due-b.due||a.i-b.i)[0],activeQ=gap(3)||gap(2);
     const hasLate=d.co.some(x=>x.s==3);
 
     const heroCard=host.closest('.glass-hero');
@@ -453,7 +454,7 @@ function GlassTower(host,opts={}){
       const grp=el('div','pipe-grp'+(dim?' dim':''));
       allG.forEach(x=>{
         const bead=el('span',`pipe-bead s${x.s}${me.selTask===x.i?' is-sel':''}`);
-        if(x.s==2)bead.style.setProperty('--nhip',nhipHan(x)+'s');
+        if(activeQ&&x.i==activeQ.i){bead.classList.add('nhay');if(x.s==2)bead.style.setProperty('--nhip',nhipHan(x)+'s')}
         bead.dataset.i=x.i;bead.dataset.g=g;
         bead.setAttribute('role','button');bead.setAttribute('tabindex','0');
         bead.setAttribute('aria-label',`${GD_SHORT[g]} · ${x.n} — ${stt(x)}`);
@@ -1098,18 +1099,23 @@ function veCot(D1){
   const A=D1,dau=0,tb=A.reduce((s,x)=>s+x.lai,0)/A.length;
   /* cột số tiền bên trái đứng yên, phần đường bên phải kéo ngang khi quá GAN công trình */
   const s=$('#amp'),h=$('#ampS'),rong=h.clientWidth;if(!rong)return;
-  const H=224,coHoa=A.some(x=>x.H),padL=14,padR=22,padT=46,padB=34,dai=A.length>GAN;
+  const coHoa=A.some(x=>x.H),padL=14,padR=22,padT=34,padB=34,dai=A.length>GAN;
   const W=dai?Math.round(padL+padR+(rong-padL-padR)/(GAN-1)*(A.length-1)):Math.max(240,rong);
-  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.width=W+'px';h.classList.toggle('keo',dai);
+  s.style.width=W+'px';h.classList.toggle('keo',dai);
 
   const vals=A.flatMap(x=>coHoa?[x.lai,x.lai+x.H]:[x.lai]);
   const maxV=Math.max(1e6,...vals),minV=Math.min(0,...vals);
   /* bậc chẵn: 1, 2, 5, 10, 20, 50 triệu */
   const tho=(maxV-minV)/3,mu=10**Math.floor(Math.log10(tho)),bac=[1,2,5,10].find(k=>k*mu>=tho)*mu;
-  const plotW=W-padL-padR,plotH=H-padT-padB,hi=Math.ceil(maxV/bac)*bac;let lo=Math.floor(minV/bac)*bac;
-  if(minV<0&&(minV-lo)/(hi-lo)*plotH<34)lo-=bac; // chừa chỗ cho hình công trình lỗ và số tiền nằm dưới điểm
-
-  const Y=v=>padT+(hi-v)/(hi-lo)*plotH;
+  const plotW=W-padL-padR,hi=Math.ceil(maxV/bac)*bac,LAI=144,duoi=42; // LAI: chiều cao dành cho phần lãi; duoi: chỗ cho hình công trình lỗ và số tiền nằm dưới điểm
+  let lo=Math.floor(minV/bac)*bac;if(minV<0&&(minV-lo)/(hi-lo)*LAI<duoi)lo=(minV-duoi/LAI*hi)/(1-duoi/LAI);
+  /* doanh thu và lãi chung một thang, chung gốc 0: độ dốc đường lãi giữ theo LAI, doanh thu lớn thì biểu đồ cao lên theo.
+     Quá CAO thì ép cả thang lại cho khỏi dài vô tận */
+  const CAO=600,dinh=Math.max(hi,...A.map(x=>x.R));let tyle=LAI/(hi-lo);
+  if((dinh-lo)*tyle>CAO){tyle=minV<0?(CAO-duoi)/(dinh-minV):CAO/(dinh-lo);if(minV<0)lo=minV-duoi/tyle}
+  let vach=bac;while(vach*tyle<30){const m=10**Math.floor(Math.log10(vach)+1e-9);vach={1:2,2:5,5:10}[Math.round(vach/m)]*m} // mốc 1, 2, 5, 10… cách nhau tối thiểu 30px
+  const H=Math.round(padT+(dinh-lo)*tyle+padB),Y=v=>padT+(dinh-v)*tyle;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);$('#ampY').setAttribute('viewBox',`0 0 38 ${H}`);s.style.height=$('#ampY').style.height=H+'px';
   const X=i=>A.length==1?padL+plotW/2:padL+plotW*(i/(A.length-1));
   const y0=Y(0),yBase=H-padB;
   /* nhiều công trình thì chấm sát nhau: chỉ ghi % ở điểm cao nhất, thấp nhất, cuối và điểm đang chọn; số thứ tự ghi cách quãng */
@@ -1123,6 +1129,12 @@ function veCot(D1){
   const pts2=A.map((x,i)=>[X(i),Y(x.lai+x.H)]),line2=!coHoa?'':pts2.length>1?mono(pts2):`M${padL} ${pts2[0][1]}L${W-padR} ${pts2[0][1]}`;
   const areaD=pts.length>1?`${lineD}L${pts[pts.length-1][0]} ${yBase}L${pts[0][0]} ${yBase}Z`:`M${padL} ${pts[0][1]}L${W-padR} ${pts[0][1]}V${yBase}H${padL}Z`;
 
+  /* doanh thu (giá trị quyết toán): cột mờ đứng sau đường lãi, mỗi công trình một cột. Chỉ ghi số ở công trình doanh thu cao nhất
+     hoặc công trình đang chọn; sát số tiền lãi thì đẩy lên trên cho khỏi chồng chữ */
+  const dtMax=Math.max(...A.map(x=>x.R)),iDT=iSel>=0?iSel:A.findIndex(x=>x.R==dtMax),rc=Math.min(22,Math.max(8,Math.round(buoc*.52))),dx=X(iDT),dyS=Math.min(Y(A[iDT].R)-8,A[iDT].lai<0?1e9:pts[iDT][1]-(hang.includes(iDT)?41:26));
+  const nenDT=A.map((x,i)=>{const c=y0-Y(x.R),g=Math.min(5,c),a=X(i)-rc/2;return c<=0?'':`<path class="dt${i==iSel?' chon':iSel>=0?' mo':''}" d="M${a.toFixed(1)} ${y0.toFixed(1)}v${(g-c).toFixed(1)}q0 ${-g} ${g} ${-g}h${rc-2*g}q${g} 0 ${g} ${g}v${(c-g).toFixed(1)}z"/>`}).join('')
+    +`<text class="dt-s" x="${Math.max(20,Math.min(W-24,dx)).toFixed(1)}" y="${dyS.toFixed(1)}" text-anchor="middle">${gon(A[iDT].R)}</text>`;
+
   // Fine vertical drop-lines clipped cleanly inside the glowing area wave!
   let vStripes='';
   const step=Math.max(9,Math.round((rong-padL-padR)/34));
@@ -1131,12 +1143,12 @@ function veCot(D1){
   }
 
   // Clean Y-axis ticks
-  const yTicks=[];for(let v=lo;v<=hi+bac/2;v+=bac)yTicks.push(Math.round(v));
+  const yTicks=[];for(let v=Math.ceil(lo/vach)*vach;v<=dinh+vach*.02;v+=vach)yTicks.push(Math.round(v));
   let truc='';
   const yGrid=[...new Set(yTicks)].map(v=>{
     const y=Y(v);
     truc+=`<text x="37" y="${(y+3.5).toFixed(1)}" text-anchor="end">${v?gon(v):0}</text>`;
-    return `<line x1="0" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="rgba(226,238,255,${v===0?.18:.06})"/>`;
+    return `<line x1="0" y1="${y.toFixed(1)}" x2="${W-padR+11}" y2="${y.toFixed(1)}" stroke="rgba(226,238,255,${v===0?.18:.06})"/>`;
   }).join('');
 
   const av=Y(tb);
@@ -1144,10 +1156,10 @@ function veCot(D1){
     const [px,py]=pts[i],sel=chonLN==x.c.id,neg=x.lai<0,vua=hang.indexOf(i);
     const op=chonLN==null||sel?1:.45;
     const col=sel?'#FFD166':neg?'#FF6D2A':'#7CC8FF';
-    const lblY=neg?Math.min(yBase-3,py+34):py-(vua>=0?27:12);
-    return `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${dau+i+1}. ${esc(tenCT(x.c))}: lãi ${vnd(x.lai)} đ${vua>=0?', lãi hạng '+(vua+1):''}" opacity="${op}">
-      <rect class="hit" x="${(px-rHit/2).toFixed(1)}" y="${padT-16}" width="${rHit.toFixed(1)}" height="${plotH+46}" fill="#000" fill-opacity="0"/>
-      ${sel?`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${px.toFixed(1)}" y2="${yBase}" stroke="#FFD166" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
+    const lblY=neg?Math.min(yBase-3,py+(sel?38:34)):py-(vua>=0?27:12);
+    return `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${dau+i+1}. ${esc(tenCT(x.c))}: lãi ${vnd(x.lai)} đ, doanh thu ${vnd(x.R)} đ${vua>=0?', lãi hạng '+(vua+1):''}" opacity="${op}">
+      <rect class="hit" x="${(px-rHit/2).toFixed(1)}" y="10" width="${rHit.toFixed(1)}" height="${H-12}" fill="#000" fill-opacity="0"/>
+      ${sel?`<line x1="${px.toFixed(1)}" y1="${(neg?yBase:py).toFixed(1)}" x2="${px.toFixed(1)}" y2="${yBase}" stroke="#FFD166" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
       <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${sel?10:day?4:7}" fill="${col}" fill-opacity="${sel?.24:.14}"/>
       <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${sel?5.2:day?2.6:4.2}" fill="#0E131D" stroke="${col}" stroke-width="${day&&!sel?1.8:2.6}"/>
       ${!day||ghiPct.has(i)?`<text class="v${neg?' neg':''}" x="${Math.max(17,Math.min(W-22,px)).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle">${gon(x.lai)}</text>`:''}
@@ -1161,8 +1173,11 @@ function veCot(D1){
   s.innerHTML=`<defs>
     <linearGradient id="ln-str" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#78C6FF"/><stop offset="55%" stop-color="#9BD6FF"/><stop offset="100%" stop-color="#FFD166"/></linearGradient>
     <linearGradient id="ln-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#78C6FF" stop-opacity=".28"/><stop offset="65%" stop-color="#2B67B5" stop-opacity=".08"/><stop offset="100%" stop-color="#2B67B5" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ln-dtc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFC857" stop-opacity=".62"/><stop offset="100%" stop-color="#FFC857" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="ln-dt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFC857" stop-opacity=".36"/><stop offset="100%" stop-color="#FFC857" stop-opacity=".07"/></linearGradient>
     <clipPath id="ln-clip"><path d="${areaD}"/></clipPath>
   </defs>
+  ${nenDT}
   ${yGrid}
   <path d="${areaD}" fill="url(#ln-area)"/>
   <g clip-path="url(#ln-clip)">${vStripes}</g>
@@ -1390,14 +1405,14 @@ function veTien(ds){
   const a=ds.reduce((s,x)=>s+cong2(x.c,'vao')+congTK(x.c,'vao'),0),b=ds.reduce((s,x)=>s+cong2(x.c,'ra')+congTK(x.c,'ra'),0),c=a-b,am=c<0;
   $('#cash').innerHTML='';
   const kpi=el('div','cash-kpi-grid');
-  for(const [n,v,k] of [['Đã vào',a,'vao'],['Đã ra',b,'ra']]){
+  for(const [n,v,k] of [['Tiền vào',a,'vao'],['Tiền ra',b,'ra']]){
     const r=el('div','cash-row '+k);
     r.append(el('span','',n),el('b','',vnd(v)));
     kpi.append(r);
   }
   const g=el('div','cash-net'+(am?' am':'')),nv=el('span','cash-net-val');
-  nv.append(el('b','',vnd(Math.abs(c))),el('small','','đ'));
-  g.append(el('span','',am?'Đang bù':'Còn giữ'),nv);
+  nv.append(el('b','',(am?'−':'')+vnd(Math.abs(c))),el('small','','đ'));
+  g.append(el('span','','Vốn lưu động'),nv);
   $('#cash').append(kpi,g);
 
   kh.slice(0,xemHet?kh.length:4).forEach(({c,x})=>{
